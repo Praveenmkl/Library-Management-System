@@ -1,0 +1,31 @@
+user 
+{
+  _id,
+  name,
+  email,
+  password,
+  role
+}
+
+book
+{
+  _id,
+  title,
+  author,
+  isbn,
+  category,
+  quantity,
+  availableCopies,
+  image
+}
+
+borrow
+{
+  _id,
+  userId,
+  bookId,
+  issueDate,
+  dueDate,
+  returnDate,
+  fine
+}
