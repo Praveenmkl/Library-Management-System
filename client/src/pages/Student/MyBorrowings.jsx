@@ -89,6 +89,18 @@ export default function MyBorrowings() {
       label: 'Status',
       render: (v) => <span className={`status-badge status-${v}`}>{v}</span>,
     },
+    {
+      key: 'fine',
+      label: 'Fine',
+      render: (v, row) => {
+        let fine = row.fineAmount || 0;
+        if (row.status !== 'returned' && new Date(row.dueDate) < new Date()) {
+          const daysOverdue = Math.max(1, Math.ceil((new Date() - new Date(row.dueDate)) / (1000 * 60 * 60 * 24)));
+          fine = daysOverdue * 20;
+        }
+        return fine > 0 ? <span style={{ color: '#ef4444', fontWeight: 600 }}>Rs. {fine}</span> : <span className="text-muted">—</span>;
+      }
+    },
   ];
 
   return (

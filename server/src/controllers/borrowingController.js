@@ -216,8 +216,14 @@ exports.returnBook = async (req, res) => {
             return res.status(400).json({ message: "Book has already been returned" });
         }
 
+        const now = new Date();
+        if (new Date(borrowing.dueDate) < now) {
+            const daysOverdue = Math.ceil((now - new Date(borrowing.dueDate)) / (1000 * 60 * 60 * 24));
+            borrowing.fineAmount = daysOverdue * 20;
+        }
+
         borrowing.status = "returned";
-        borrowing.returnDate = new Date();
+        borrowing.returnDate = now;
         await borrowing.save();
 
         // Increment available copies atomically

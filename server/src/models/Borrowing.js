@@ -25,6 +25,10 @@ const borrowingSchema = new mongoose.Schema(
             type: Date,
             default: null
         },
+        fineAmount: {
+            type: Number,
+            default: 0
+        },
         status: {
             type: String,
             enum: ["active", "returned", "overdue"],

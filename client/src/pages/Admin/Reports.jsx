@@ -180,7 +180,7 @@ export default function Reports() {
                       <td>{fmtDate(item.issueDate)}</td>
                       <td className="overdue-date">{fmtDate(item.dueDate)}</td>
                       <td><span className="days-overdue">{item.daysOverdue} days</span></td>
-                      <td className="fine-amount">${(item.daysOverdue * 0.5).toFixed(2)}</td>
+                      <td className="fine-amount">Rs. {item.daysOverdue * 20}</td>
                     </tr>
                   ))}
                 </tbody>
